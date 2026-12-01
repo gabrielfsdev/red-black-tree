@@ -3,7 +3,7 @@ CXXFLAGS := -std=c++11 -Wall -Wextra -O2
 SRC_DIR  := src
 OBJ_DIR  := build
 
-SRC_DIRS := $(SRC_DIR) $(SRC_DIR)/rbtree
+SRC_DIRS := $(SRC_DIR) $(SRC_DIR)/rbtree $(SRC_DIR)/testes $(SRC_DIR)/experimentos
 OBJ_DIRS := $(SRC_DIRS:$(SRC_DIR)%=$(OBJ_DIR)%)
 
 ifeq ($(OS),Windows_NT)
@@ -17,7 +17,7 @@ DEPS := $(OBJS:.o=.d)
 
 FONTES_FORMATAVEIS := $(SRCS) $(wildcard $(SRC_DIRS:%=%/*.hpp) include/*.hpp)
 
-.PHONY: all run clean format format-check lint
+.PHONY: all run test exp clean format format-check lint
 
 all: $(TARGET)
 
@@ -32,6 +32,12 @@ $(OBJ_DIRS):
 
 run: $(TARGET)
 	./$(TARGET)
+
+test: $(TARGET)
+	./$(TARGET) --testes
+
+exp: $(TARGET)
+	./$(TARGET) --experimentos
 
 clean:
 	rm -rf $(OBJ_DIR) $(TARGET)

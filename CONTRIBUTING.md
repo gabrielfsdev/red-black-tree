@@ -8,6 +8,8 @@ o projeto compila e executa sem elas.
 ```sh
 make        # compila e gera o executavel ./rbtree
 make run    # compila e executa
+make test   # roda os testes (./rbtree --testes)
+make exp    # roda os experimentos (./rbtree --experimentos)
 make clean  # remove build/ e o executavel
 ```
 

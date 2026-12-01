@@ -23,11 +23,11 @@ typedef struct ResultadoExperimento {
 } ResultadoExperimento;
 
 /* Experimentos 1-4: altura, tempo, rotacoes e verificacao para um dado N e ordem. */
-ResultadoExperimento exp_executar(int n, OrdemChaves ordem);
+ResultadoExperimento exp_executar(int total, OrdemChaves ordem);
 
 /* Experimento 5: salva/carrega arvore com n nos e compara (em-ordem, altura, cores). 1 = identica.
  */
-int exp_persistencia(int n, const char *nome_arquivo);
+int exp_persistencia(int total, const char *nome_arquivo);
 
 /* Roda N = 10^3, 10^4, 10^5 em ambas as ordens e imprime tabelas. */
 void exp_executar_todos();
