@@ -8,7 +8,9 @@ SRCS := $(wildcard $(SRC_DIR)/*.cpp)
 OBJS := $(SRCS:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 DEPS := $(OBJS:.o=.d)
 
-.PHONY: all run clean
+FONTES_FORMATAVEIS := $(wildcard $(SRC_DIR)/*.cpp include/*.hpp)
+
+.PHONY: all run clean format format-check lint
 
 all: $(TARGET)
 
@@ -26,5 +28,14 @@ run: $(TARGET)
 
 clean:
 	rm -rf $(OBJ_DIR) $(TARGET)
+
+format:
+	clang-format -i $(FONTES_FORMATAVEIS)
+
+format-check:
+	clang-format --dry-run --Werror $(FONTES_FORMATAVEIS)
+
+lint:
+	clang-tidy $(SRCS) -- -std=c++11
 
 -include $(DEPS)

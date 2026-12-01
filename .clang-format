@@ -1,0 +1,16 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 100
+PointerAlignment: Right
+BreakBeforeBraces: Attach
+IndentCaseLabels: false
+
+# "if" simples cabe numa linha; com "else" usa chaves e varias linhas
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: None
+
+# Alinha os "case" de uma linha so (switch de despacho do menu)
+AllowShortCaseLabelsOnASingleLine: true
+AlignConsecutiveAssignments: false
+SortIncludes: Never
