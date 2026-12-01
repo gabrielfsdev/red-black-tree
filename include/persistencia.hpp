@@ -16,9 +16,9 @@
 #define MARCADOR_NULL (-1)
 
 /* Retornos: 1 = sucesso, 0 = falha (arquivo/formato/memoria). */
-int rb_salvar(const ArvoreRB *t, const char *nome_arquivo);
+int rb_salvar(const ArvoreRB *arvore, const char *nome_arquivo);
 
-/* Substitui o conteudo de t; em caso de falha, t permanece inalterada. */
-int rb_carregar(ArvoreRB *t, const char *nome_arquivo);
+/* Substitui o conteudo de arvore; em caso de falha, arvore permanece inalterada. */
+int rb_carregar(ArvoreRB *arvore, const char *nome_arquivo);
 
 #endif

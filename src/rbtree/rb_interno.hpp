@@ -5,16 +5,16 @@
 
 #include "../../include/rbtree.hpp"
 
-static inline Cor cor(const NoFLA *n) {
-    return n == NULL ? PRETO : n->cor;
+static inline Cor cor(const NoFLA *no) {
+    return no == NULL ? PRETO : no->cor;
 }
 
-static inline NoFLA *&filho(NoFLA *n, bool direita) {
-    return direita ? n->dir : n->esq;
+static inline NoFLA *&filho(NoFLA *no, bool direita) {
+    return direita ? no->dir : no->esq;
 }
 
-void rb_trocar_filho(ArvoreRB *t, NoFLA *pai, NoFLA *antigo, NoFLA *novo);
+void rb_trocar_filho(ArvoreRB *arvore, NoFLA *pai, NoFLA *antigo, NoFLA *novo);
 
-void rb_rotacionar(ArvoreRB *t, NoFLA *no, bool para_esquerda);
+void rb_rotacionar(ArvoreRB *arvore, NoFLA *no, bool para_esquerda);
 
 #endif

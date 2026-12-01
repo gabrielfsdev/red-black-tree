@@ -29,18 +29,18 @@ typedef struct ArvoreRB {
 } ArvoreRB;
 
 /* ---------- Ciclo de vida ---------- */
-void rb_inicializar(ArvoreRB *t);
-void rb_destruir(ArvoreRB *t);          /* libera todos os nos */
+void rb_inicializar(ArvoreRB *arvore);
+void rb_destruir(ArvoreRB *arvore);     /* libera todos os nos */
 NoFLA *rb_criar_no(int chave, Cor cor); /* NULL se falhar malloc */
 
 /* ---------- Rotacoes ---------- */
-void rb_rotacao_esquerda(ArvoreRB *t, NoFLA *x);
-void rb_rotacao_direita(ArvoreRB *t, NoFLA *y);
+void rb_rotacao_esquerda(ArvoreRB *arvore, NoFLA *no);
+void rb_rotacao_direita(ArvoreRB *arvore, NoFLA *no);
 
 /* ---------- Operacoes principais ---------- */
-int rb_inserir(ArvoreRB *t, int chave);         /* 1 = inserido, 0 = ja existe, -1 = erro */
-NoFLA *rb_buscar(const ArvoreRB *t, int chave); /* NULL se nao encontrada */
-int rb_remover(ArvoreRB *t, int chave);         /* 1 = removido, 0 = nao existe */
+int rb_inserir(ArvoreRB *arvore, int chave);         /* 1 = inserido, 0 = ja existe, -1 = erro */
+NoFLA *rb_buscar(const ArvoreRB *arvore, int chave); /* NULL se nao encontrada */
+int rb_remover(ArvoreRB *arvore, int chave);         /* 1 = removido, 0 = nao existe */
 
 /* ---------- Consultas ---------- */
 NoFLA *rb_minimo(const NoFLA *no); /* menor no da subarvore */
@@ -62,6 +62,6 @@ typedef struct ResultadoVerificacao {
     int valida; /* 1 se todas as propriedades valem */
 } ResultadoVerificacao;
 
-ResultadoVerificacao rb_verificar(const ArvoreRB *t);
+ResultadoVerificacao rb_verificar(const ArvoreRB *arvore);
 
 #endif

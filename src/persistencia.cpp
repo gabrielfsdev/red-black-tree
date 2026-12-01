@@ -5,22 +5,22 @@
 
 /* ---------- Salvar (pre-ordem) ---------- */
 
-static int escrever_int(FILE *f, int v) {
-    return fwrite(&v, sizeof(int), 1, f) == 1;
+static int escrever_int(FILE *arquivo, int valor) {
+    return fwrite(&valor, sizeof(int), 1, arquivo) == 1;
 }
 
-static int salvar_rec(FILE *f, const NoFLA *n) {
-    if (n == NULL) return escrever_int(f, MARCADOR_NULL);
-    if (!escrever_int(f, n->chave)) return 0;
-    if (!escrever_int(f, (int)n->cor)) return 0;
-    return salvar_rec(f, n->esq) && salvar_rec(f, n->dir);
+static int salvar_rec(FILE *arquivo, const NoFLA *no) {
+    if (no == NULL) return escrever_int(arquivo, MARCADOR_NULL);
+    if (!escrever_int(arquivo, no->chave)) return 0;
+    if (!escrever_int(arquivo, (int)no->cor)) return 0;
+    return salvar_rec(arquivo, no->esq) && salvar_rec(arquivo, no->dir);
 }
 
-int rb_salvar(const ArvoreRB *t, const char *nome_arquivo) {
-    FILE *f = fopen(nome_arquivo, "wb");
-    if (f == NULL) return 0;
-    int ok = salvar_rec(f, t->raiz);
-    if (fclose(f) != 0) ok = 0;
+int rb_salvar(const ArvoreRB *arvore, const char *nome_arquivo) {
+    FILE *arquivo = fopen(nome_arquivo, "wb");
+    if (arquivo == NULL) return 0;
+    int ok = salvar_rec(arquivo, arvore->raiz);
+    if (fclose(arquivo) != 0) ok = 0;
     return ok;
 }
 
@@ -29,41 +29,41 @@ int rb_salvar(const ArvoreRB *t, const char *nome_arquivo) {
 #define PROFUNDIDADE_MAXIMA 256 /* protege contra arquivos corrompidos */
 
 /* Retorna 1 em sucesso; *saida recebe o no lido (NULL para marcador). */
-static int carregar_rec(FILE *f, NoFLA *pai, NoFLA **saida, int profundidade) {
+static int carregar_rec(FILE *arquivo, NoFLA *pai, NoFLA **saida, int profundidade) {
     int chave;
     *saida = NULL;
     if (profundidade > PROFUNDIDADE_MAXIMA) return 0;
-    if (fread(&chave, sizeof(int), 1, f) != 1) return 0;
+    if (fread(&chave, sizeof(int), 1, arquivo) != 1) return 0;
     if (chave == MARCADOR_NULL) return 1;
 
     int cor;
-    if (fread(&cor, sizeof(int), 1, f) != 1) return 0;
+    if (fread(&cor, sizeof(int), 1, arquivo) != 1) return 0;
     if (cor != VERMELHO && cor != PRETO) return 0;
 
-    NoFLA *n = rb_criar_no(chave, (Cor)cor);
-    if (n == NULL) return 0;
-    n->pai = pai;
-    *saida = n;
+    NoFLA *no = rb_criar_no(chave, (Cor)cor);
+    if (no == NULL) return 0;
+    no->pai = pai;
+    *saida = no;
 
-    if (!carregar_rec(f, n, &n->esq, profundidade + 1)) return 0;
-    if (!carregar_rec(f, n, &n->dir, profundidade + 1)) return 0;
+    if (!carregar_rec(arquivo, no, &no->esq, profundidade + 1)) return 0;
+    if (!carregar_rec(arquivo, no, &no->dir, profundidade + 1)) return 0;
     return 1;
 }
 
-static void liberar(NoFLA *n) {
-    if (n == NULL) return;
-    liberar(n->esq);
-    liberar(n->dir);
-    free(n);
+static void liberar(NoFLA *no) {
+    if (no == NULL) return;
+    liberar(no->esq);
+    liberar(no->dir);
+    free(no);
 }
 
-int rb_carregar(ArvoreRB *t, const char *nome_arquivo) {
-    FILE *f = fopen(nome_arquivo, "rb");
-    if (f == NULL) return 0;
+int rb_carregar(ArvoreRB *arvore, const char *nome_arquivo) {
+    FILE *arquivo = fopen(nome_arquivo, "rb");
+    if (arquivo == NULL) return 0;
 
     NoFLA *raiz = NULL;
-    int ok = carregar_rec(f, NULL, &raiz, 0);
-    fclose(f);
+    int ok = carregar_rec(arquivo, NULL, &raiz, 0);
+    fclose(arquivo);
 
     if (!ok) {
         liberar(raiz);
@@ -78,8 +78,8 @@ int rb_carregar(ArvoreRB *t, const char *nome_arquivo) {
         return 0;
     }
 
-    rb_destruir(t);
-    t->raiz = raiz;
-    t->rotacoes = 0;
+    rb_destruir(arvore);
+    arvore->raiz = raiz;
+    arvore->rotacoes = 0;
     return 1;
 }

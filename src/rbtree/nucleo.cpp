@@ -2,42 +2,43 @@
 
 #include "rb_interno.hpp"
 
-void rb_inicializar(ArvoreRB *t) {
-    t->raiz = NULL;
-    t->rotacoes = 0;
+void rb_inicializar(ArvoreRB *arvore) {
+    arvore->raiz = NULL;
+    arvore->rotacoes = 0;
 }
 
-static void liberar_subarvore(NoFLA *n) {
-    if (n == NULL) return;
-    liberar_subarvore(n->esq);
-    liberar_subarvore(n->dir);
-    free(n);
+static void liberar_subarvore(NoFLA *no) {
+    if (no == NULL) return;
+    liberar_subarvore(no->esq);
+    liberar_subarvore(no->dir);
+    free(no);
 }
 
-void rb_destruir(ArvoreRB *t) {
-    liberar_subarvore(t->raiz);
-    rb_inicializar(t);
+void rb_destruir(ArvoreRB *arvore) {
+    liberar_subarvore(arvore->raiz);
+    rb_inicializar(arvore);
 }
 
 NoFLA *rb_criar_no(int chave, Cor cor) {
-    NoFLA *n = (NoFLA *)malloc(sizeof(NoFLA));
-    if (n == NULL) return NULL;
-    n->chave = chave;
-    n->cor = cor;
-    n->esq = n->dir = n->pai = NULL;
-    return n;
+    NoFLA *no = (NoFLA *)malloc(sizeof(NoFLA));
+    if (no == NULL) return NULL;
+    no->chave = chave;
+    no->cor = cor;
+    no->esq = no->dir = no->pai = NULL;
+    return no;
 }
 
-void rb_trocar_filho(ArvoreRB *t, NoFLA *pai, NoFLA *antigo, NoFLA *novo) {
-    if (pai == NULL)
-        t->raiz = novo;
-    else if (pai->esq == antigo)
+void rb_trocar_filho(ArvoreRB *arvore, NoFLA *pai, NoFLA *antigo, NoFLA *novo) {
+    if (pai == NULL) {
+        arvore->raiz = novo;
+    } else if (pai->esq == antigo) {
         pai->esq = novo;
-    else
+    } else {
         pai->dir = novo;
+    }
 }
 
-void rb_rotacionar(ArvoreRB *t, NoFLA *no, bool para_esquerda) {
+void rb_rotacionar(ArvoreRB *arvore, NoFLA *no, bool para_esquerda) {
     bool sobe_direito = para_esquerda;
     NoFLA *sobe = filho(no, sobe_direito);
     NoFLA *meio = filho(sobe, !sobe_direito);
@@ -45,17 +46,17 @@ void rb_rotacionar(ArvoreRB *t, NoFLA *no, bool para_esquerda) {
     if (meio != NULL) meio->pai = no;
 
     sobe->pai = no->pai;
-    rb_trocar_filho(t, no->pai, no, sobe);
+    rb_trocar_filho(arvore, no->pai, no, sobe);
 
     filho(sobe, !sobe_direito) = no;
     no->pai = sobe;
-    t->rotacoes++;
+    arvore->rotacoes++;
 }
 
-void rb_rotacao_esquerda(ArvoreRB *t, NoFLA *x) {
-    rb_rotacionar(t, x, true);
+void rb_rotacao_esquerda(ArvoreRB *arvore, NoFLA *no) {
+    rb_rotacionar(arvore, no, true);
 }
 
-void rb_rotacao_direita(ArvoreRB *t, NoFLA *y) {
-    rb_rotacionar(t, y, false);
+void rb_rotacao_direita(ArvoreRB *arvore, NoFLA *no) {
+    rb_rotacionar(arvore, no, false);
 }

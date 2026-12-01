@@ -2,77 +2,77 @@
 
 #include "rb_interno.hpp"
 
-static void transplantar(ArvoreRB *t, NoFLA *u, NoFLA *v) {
-    rb_trocar_filho(t, u->pai, u, v);
-    if (v != NULL) v->pai = u->pai;
+static void transplantar(ArvoreRB *arvore, NoFLA *antigo, NoFLA *novo) {
+    rb_trocar_filho(arvore, antigo->pai, antigo, novo);
+    if (novo != NULL) novo->pai = antigo->pai;
 }
 
-static void remover_corrigir(ArvoreRB *t, NoFLA *x, NoFLA *pai) {
-    while (x != t->raiz && cor(x) == PRETO) {
-        bool x_a_direita = (x == pai->dir);
-        NoFLA *w = filho(pai, !x_a_direita);
+static void remover_corrigir(ArvoreRB *arvore, NoFLA *atual, NoFLA *pai) {
+    while (atual != arvore->raiz && cor(atual) == PRETO) {
+        bool atual_a_direita = (atual == pai->dir);
+        NoFLA *irmao = filho(pai, !atual_a_direita);
 
-        if (cor(w) == VERMELHO) {
-            w->cor = PRETO;
+        if (cor(irmao) == VERMELHO) {
+            irmao->cor = PRETO;
             pai->cor = VERMELHO;
-            rb_rotacionar(t, pai, !x_a_direita);
-            w = filho(pai, !x_a_direita);
+            rb_rotacionar(arvore, pai, !atual_a_direita);
+            irmao = filho(pai, !atual_a_direita);
         }
 
-        if (cor(w->esq) == PRETO && cor(w->dir) == PRETO) {
-            w->cor = VERMELHO;
-            x = pai;
-            pai = x->pai;
+        if (cor(irmao->esq) == PRETO && cor(irmao->dir) == PRETO) {
+            irmao->cor = VERMELHO;
+            atual = pai;
+            pai = atual->pai;
             continue;
         }
 
-        if (cor(filho(w, !x_a_direita)) == PRETO) {
-            filho(w, x_a_direita)->cor = PRETO;
-            w->cor = VERMELHO;
-            rb_rotacionar(t, w, x_a_direita);
-            w = filho(pai, !x_a_direita);
+        if (cor(filho(irmao, !atual_a_direita)) == PRETO) {
+            filho(irmao, atual_a_direita)->cor = PRETO;
+            irmao->cor = VERMELHO;
+            rb_rotacionar(arvore, irmao, atual_a_direita);
+            irmao = filho(pai, !atual_a_direita);
         }
 
-        w->cor = pai->cor;
+        irmao->cor = pai->cor;
         pai->cor = PRETO;
-        filho(w, !x_a_direita)->cor = PRETO;
-        rb_rotacionar(t, pai, !x_a_direita);
-        x = t->raiz;
+        filho(irmao, !atual_a_direita)->cor = PRETO;
+        rb_rotacionar(arvore, pai, !atual_a_direita);
+        atual = arvore->raiz;
     }
-    if (x != NULL) x->cor = PRETO;
+    if (atual != NULL) atual->cor = PRETO;
 }
 
-int rb_remover(ArvoreRB *t, int chave) {
-    NoFLA *z = rb_buscar(t, chave);
-    if (z == NULL) return 0;
+int rb_remover(ArvoreRB *arvore, int chave) {
+    NoFLA *alvo = rb_buscar(arvore, chave);
+    if (alvo == NULL) return 0;
 
-    Cor cor_removida = z->cor;
-    NoFLA *x;
-    NoFLA *pai_x;
+    Cor cor_removida = alvo->cor;
+    NoFLA *substituto;
+    NoFLA *pai_substituto;
 
-    if (z->esq == NULL || z->dir == NULL) {
-        x = (z->esq != NULL) ? z->esq : z->dir;
-        pai_x = z->pai;
-        transplantar(t, z, x);
+    if (alvo->esq == NULL || alvo->dir == NULL) {
+        substituto = (alvo->esq != NULL) ? alvo->esq : alvo->dir;
+        pai_substituto = alvo->pai;
+        transplantar(arvore, alvo, substituto);
     } else {
-        NoFLA *y = rb_minimo(z->dir);
-        cor_removida = y->cor;
-        x = y->dir;
-        if (y->pai == z) {
-            pai_x = y;
+        NoFLA *sucessor = rb_minimo(alvo->dir);
+        cor_removida = sucessor->cor;
+        substituto = sucessor->dir;
+        if (sucessor->pai == alvo) {
+            pai_substituto = sucessor;
         } else {
-            pai_x = y->pai;
-            transplantar(t, y, x);
-            y->dir = z->dir;
-            y->dir->pai = y;
+            pai_substituto = sucessor->pai;
+            transplantar(arvore, sucessor, substituto);
+            sucessor->dir = alvo->dir;
+            sucessor->dir->pai = sucessor;
         }
-        transplantar(t, z, y);
-        y->esq = z->esq;
-        y->esq->pai = y;
-        y->cor = z->cor;
+        transplantar(arvore, alvo, sucessor);
+        sucessor->esq = alvo->esq;
+        sucessor->esq->pai = sucessor;
+        sucessor->cor = alvo->cor;
     }
-    free(z);
+    free(alvo);
 
-    if (cor_removida == PRETO) remover_corrigir(t, x, pai_x);
+    if (cor_removida == PRETO) remover_corrigir(arvore, substituto, pai_substituto);
     return 1;
 }

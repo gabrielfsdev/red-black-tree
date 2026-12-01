@@ -1,8 +1,8 @@
 #include "rb_interno.hpp"
 
-static void inserir_corrigir(ArvoreRB *t, NoFLA *z) {
-    while (cor(z->pai) == VERMELHO) {
-        NoFLA *pai = z->pai;
+static void inserir_corrigir(ArvoreRB *arvore, NoFLA *novo) {
+    while (cor(novo->pai) == VERMELHO) {
+        NoFLA *pai = novo->pai;
         NoFLA *avo = pai->pai;
         bool pai_a_direita = (pai == avo->dir);
         NoFLA *tio = filho(avo, !pai_a_direita);
@@ -11,40 +11,41 @@ static void inserir_corrigir(ArvoreRB *t, NoFLA *z) {
             pai->cor = PRETO;
             tio->cor = PRETO;
             avo->cor = VERMELHO;
-            z = avo;
+            novo = avo;
             continue;
         }
 
-        if (z == filho(pai, !pai_a_direita)) {
-            z = pai;
-            rb_rotacionar(t, z, !pai_a_direita);
-            pai = z->pai;
+        if (novo == filho(pai, !pai_a_direita)) {
+            novo = pai;
+            rb_rotacionar(arvore, novo, !pai_a_direita);
+            pai = novo->pai;
         }
 
         pai->cor = PRETO;
         avo->cor = VERMELHO;
-        rb_rotacionar(t, avo, pai_a_direita);
+        rb_rotacionar(arvore, avo, pai_a_direita);
     }
-    t->raiz->cor = PRETO;
+    arvore->raiz->cor = PRETO;
 }
 
-int rb_inserir(ArvoreRB *t, int chave) {
+int rb_inserir(ArvoreRB *arvore, int chave) {
     NoFLA *pai = NULL;
-    NoFLA *atual = t->raiz;
+    NoFLA *atual = arvore->raiz;
     while (atual != NULL) {
         if (chave == atual->chave) return 0;
         pai = atual;
         atual = chave < atual->chave ? atual->esq : atual->dir;
     }
 
-    NoFLA *z = rb_criar_no(chave, VERMELHO);
-    if (z == NULL) return -1;
-    z->pai = pai;
-    if (pai == NULL)
-        t->raiz = z;
-    else
-        filho(pai, chave > pai->chave) = z;
+    NoFLA *novo = rb_criar_no(chave, VERMELHO);
+    if (novo == NULL) return -1;
+    novo->pai = pai;
+    if (pai == NULL) {
+        arvore->raiz = novo;
+    } else {
+        filho(pai, chave > pai->chave) = novo;
+    }
 
-    inserir_corrigir(t, z);
+    inserir_corrigir(arvore, novo);
     return 1;
 }
