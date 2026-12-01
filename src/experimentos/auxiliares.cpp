@@ -4,8 +4,8 @@
 
 #define PRIMO_PERMUTACAO 1000003L
 
-double exp_agora_us() {
-    return (double)clock() * 1000000.0 / CLOCKS_PER_SEC;
+double exp_agora_ms() {
+    return (double)clock() * 1000.0 / CLOCKS_PER_SEC;
 }
 
 int exp_chave_da_posicao(int posicao, int total, OrdemChaves ordem) {

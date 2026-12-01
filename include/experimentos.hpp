@@ -10,12 +10,12 @@ typedef struct ResultadoExperimento {
     int altura_rb;
     int altura_abb;
 
-    double tempo_insercao_rb_us;
-    double tempo_busca_rb_us;
-    double tempo_remocao_rb_us;
-    double tempo_insercao_abb_us;
-    double tempo_busca_abb_us;
-    double tempo_remocao_abb_us;
+    double tempo_insercao_rb_ms;
+    double tempo_busca_rb_ms;
+    double tempo_remocao_rb_ms;
+    double tempo_insercao_abb_ms;
+    double tempo_busca_abb_ms;
+    double tempo_remocao_abb_ms;
 
     long rotacoes;
     double rotacoes_por_insercao;

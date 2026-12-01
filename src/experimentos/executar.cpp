@@ -46,10 +46,10 @@ void exp_executar_todos() {
     for (int i = 0; i < indice; i++) {
         const ResultadoExperimento *resultado = &resultados[i];
         printf("%-8d %-12s %9.2f /%9.2f %9.2f /%9.2f %9.2f /%9.2f\n", resultado->n,
-               exp_nome_ordem(resultado->ordem), resultado->tempo_insercao_rb_us / 1000.0,
-               resultado->tempo_insercao_abb_us / 1000.0, resultado->tempo_busca_rb_us / 1000.0,
-               resultado->tempo_busca_abb_us / 1000.0, resultado->tempo_remocao_rb_us / 1000.0,
-               resultado->tempo_remocao_abb_us / 1000.0);
+               exp_nome_ordem(resultado->ordem), resultado->tempo_insercao_rb_ms,
+               resultado->tempo_insercao_abb_ms, resultado->tempo_busca_rb_ms,
+               resultado->tempo_busca_abb_ms, resultado->tempo_remocao_rb_ms,
+               resultado->tempo_remocao_abb_ms);
     }
 
     printf("\n== Persistencia (salvar e carregar) ==\n");
