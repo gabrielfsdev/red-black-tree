@@ -1,5 +1,5 @@
 build/
-rbtree
+/rbtree
 *.o
 *.d
 *.bin

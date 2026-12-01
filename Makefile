@@ -4,11 +4,11 @@ SRC_DIR  := src
 OBJ_DIR  := build
 TARGET   := rbtree
 
-SRCS := $(wildcard $(SRC_DIR)/*.cpp)
+SRCS := $(shell find $(SRC_DIR) -name '*.cpp')
 OBJS := $(SRCS:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 DEPS := $(OBJS:.o=.d)
 
-FONTES_FORMATAVEIS := $(wildcard $(SRC_DIR)/*.cpp include/*.hpp)
+FONTES_FORMATAVEIS := $(SRCS) $(shell find $(SRC_DIR) include -name '*.hpp')
 
 .PHONY: all run clean format format-check lint
 
@@ -17,11 +17,9 @@ all: $(TARGET)
 $(TARGET): $(OBJS)
 	$(CXX) $(CXXFLAGS) -o $@ $^
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp | $(OBJ_DIR)
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
+	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -MMD -MP -c $< -o $@
-
-$(OBJ_DIR):
-	mkdir -p $@
 
 run: $(TARGET)
 	./$(TARGET)
