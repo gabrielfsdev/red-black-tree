@@ -1,7 +1,7 @@
 #include <climits>
 #include <cstdio>
 
-#include "testes_interno.hpp"
+#include "../../include/interno/testes_interno.hpp"
 
 #define PRIMO_PERMUTACAO 1000003L
 

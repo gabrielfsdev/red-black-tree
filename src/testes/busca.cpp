@@ -1,6 +1,6 @@
 #include <climits>
 
-#include "testes_interno.hpp"
+#include "../../include/interno/testes_interno.hpp"
 
 int teste_busca() {
     int falhas = 0;

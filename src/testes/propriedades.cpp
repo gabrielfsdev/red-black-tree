@@ -1,4 +1,4 @@
-#include "testes_interno.hpp"
+#include "../../include/interno/testes_interno.hpp"
 
 int teste_propriedades() {
     int falhas = 0;

@@ -3,7 +3,7 @@
 
 #include <cstddef>
 
-#include "../../include/rbtree.hpp"
+#include "../rbtree.hpp"
 
 static inline Cor cor(const NoFLA *no) {
     return no == NULL ? PRETO : no->cor;

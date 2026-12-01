@@ -15,7 +15,7 @@ SRCS := $(wildcard $(SRC_DIRS:%=%/*.cpp))
 OBJS := $(SRCS:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 DEPS := $(OBJS:.o=.d)
 
-FONTES_FORMATAVEIS := $(SRCS) $(wildcard $(SRC_DIRS:%=%/*.hpp) include/*.hpp)
+FONTES_FORMATAVEIS := $(SRCS) $(wildcard $(SRC_DIRS:%=%/*.hpp) include/*.hpp) $(wildcard include/interno/*.hpp)
 
 .PHONY: all run test exp clean format format-check lint
 

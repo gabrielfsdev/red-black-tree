@@ -1,4 +1,4 @@
-#include "testes_interno.hpp"
+#include "../../include/interno/testes_interno.hpp"
 
 #define LIMITE_ALTURA_1000 20 /* 2 * log2(1001), arredondado para baixo */
 

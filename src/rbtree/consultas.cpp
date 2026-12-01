@@ -1,6 +1,6 @@
 #include <cstdio>
 
-#include "rb_interno.hpp"
+#include "../../include/interno/rb_interno.hpp"
 
 NoFLA *rb_buscar(const ArvoreRB *arvore, int chave) {
     NoFLA *no = arvore->raiz;

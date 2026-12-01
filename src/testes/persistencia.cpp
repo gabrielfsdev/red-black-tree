@@ -1,6 +1,6 @@
 #include <cstdio>
 
-#include "testes_interno.hpp"
+#include "../../include/interno/testes_interno.hpp"
 #include "../../include/experimentos.hpp"
 #include "../../include/persistencia.hpp"
 

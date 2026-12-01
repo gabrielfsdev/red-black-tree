@@ -1,4 +1,4 @@
-#include "rb_interno.hpp"
+#include "../../include/interno/rb_interno.hpp"
 
 static int verificar(const NoFLA *no, ResultadoVerificacao *resultado) {
     if (no == NULL) return 1;

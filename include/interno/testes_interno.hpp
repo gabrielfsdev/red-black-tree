@@ -3,8 +3,8 @@
 
 #include <cstddef>
 
-#include "../../include/rbtree.hpp"
-#include "../../include/testes.hpp"
+#include "../rbtree.hpp"
+#include "../testes.hpp"
 
 #define QTD_PADROES 3
 

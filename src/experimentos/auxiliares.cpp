@@ -1,6 +1,6 @@
 #include <ctime>
 
-#include "exp_interno.hpp"
+#include "../../include/interno/exp_interno.hpp"
 
 #define PRIMO_PERMUTACAO 1000003L
 

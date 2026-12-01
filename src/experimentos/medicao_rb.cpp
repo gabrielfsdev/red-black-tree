@@ -1,4 +1,4 @@
-#include "exp_interno.hpp"
+#include "../../include/interno/exp_interno.hpp"
 #include "../../include/rbtree.hpp"
 
 void exp_medir_rb(int total, OrdemChaves ordem, ResultadoExperimento *resultado) {

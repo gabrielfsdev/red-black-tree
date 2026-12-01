@@ -1,4 +1,4 @@
-#include "exp_interno.hpp"
+#include "../../include/interno/exp_interno.hpp"
 #include "../../include/abb.hpp"
 
 void exp_medir_abb(int total, OrdemChaves ordem, ResultadoExperimento *resultado) {

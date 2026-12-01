@@ -1,6 +1,6 @@
 #include <cstdio>
 
-#include "exp_interno.hpp"
+#include "../../include/interno/exp_interno.hpp"
 
 #define ARQUIVO_EXPERIMENTO "experimento_arvore.bin"
 

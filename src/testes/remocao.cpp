@@ -1,6 +1,6 @@
 #include <cstdio>
 
-#include "testes_interno.hpp"
+#include "../../include/interno/testes_interno.hpp"
 
 static int posicao_remocao(int ordem, int total, int padrao) {
     if (padrao == PADRAO_CRESCENTE) return ordem;

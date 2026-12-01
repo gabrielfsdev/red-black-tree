@@ -1,6 +1,6 @@
 #include <cstdlib>
 
-#include "rb_interno.hpp"
+#include "../../include/interno/rb_interno.hpp"
 
 static void transplantar(ArvoreRB *arvore, NoFLA *antigo, NoFLA *novo) {
     rb_trocar_filho(arvore, antigo->pai, antigo, novo);

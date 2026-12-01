@@ -1,6 +1,6 @@
 #include <cstdlib>
 
-#include "rb_interno.hpp"
+#include "../../include/interno/rb_interno.hpp"
 
 void rb_inicializar(ArvoreRB *arvore) {
     arvore->raiz = NULL;

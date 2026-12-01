@@ -1,4 +1,4 @@
-#include "rb_interno.hpp"
+#include "../../include/interno/rb_interno.hpp"
 
 static void inserir_corrigir(ArvoreRB *arvore, NoFLA *novo) {
     while (cor(novo->pai) == VERMELHO) {

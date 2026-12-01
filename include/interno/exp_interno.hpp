@@ -3,7 +3,7 @@
 
 #include <cstddef>
 
-#include "../../include/experimentos.hpp"
+#include "../experimentos.hpp"
 
 double exp_agora_ms();
 int exp_chave_da_posicao(int posicao, int total, OrdemChaves ordem);
