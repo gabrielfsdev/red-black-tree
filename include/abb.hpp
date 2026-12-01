@@ -1,8 +1,6 @@
 #ifndef ABB_HPP
 #define ABB_HPP
 
-/* ABB simples (sem balanceamento), usada como baseline nos experimentos. */
-
 typedef struct NoABB {
     int chave;
     struct NoABB *esq;
@@ -15,10 +13,10 @@ typedef struct ABB {
 
 void abb_inicializar(ABB *arvore);
 void abb_destruir(ABB *arvore);
-int abb_inserir(ABB *arvore, int chave); /* 1 = inserido, 0 = ja existe, -1 = erro */
+int abb_inserir(ABB *arvore, int chave); 
 NoABB *abb_buscar(const ABB *arvore, int chave);
-int abb_remover(ABB *arvore, int chave); /* 1 = removido, 0 = nao existe */
-int abb_altura(const NoABB *no);         /* arvore vazia = 0 */
+int abb_remover(ABB *arvore, int chave); 
+int abb_altura(const NoABB *no);        
 int abb_contar_nos(const NoABB *no);
 
 #endif
