@@ -22,44 +22,37 @@ typedef struct NoFLA {
     struct NoFLA *pai;
 } NoFLA;
 
-/* Encapsula a raiz e o contador de rotacoes (usado nos experimentos). */
 typedef struct ArvoreRB {
     NoFLA *raiz;
     long rotacoes;
 } ArvoreRB;
 
-/* ---------- Ciclo de vida ---------- */
 void rb_inicializar(ArvoreRB *arvore);
-void rb_destruir(ArvoreRB *arvore);     /* libera todos os nos */
-NoFLA *rb_criar_no(int chave, Cor cor); /* NULL se falhar malloc */
+void rb_destruir(ArvoreRB *arvore);  
+NoFLA *rb_criar_no(int chave, Cor cor);
 
-/* ---------- Rotacoes ---------- */
 void rb_rotacao_esquerda(ArvoreRB *arvore, NoFLA *no);
 void rb_rotacao_direita(ArvoreRB *arvore, NoFLA *no);
 
-/* ---------- Operacoes principais ---------- */
-int rb_inserir(ArvoreRB *arvore, int chave);         /* 1 = inserido, 0 = ja existe, -1 = erro */
-NoFLA *rb_buscar(const ArvoreRB *arvore, int chave); /* NULL se nao encontrada */
-int rb_remover(ArvoreRB *arvore, int chave);         /* 1 = removido, 0 = nao existe */
+int rb_inserir(ArvoreRB *arvore, int chave);         
+NoFLA *rb_buscar(const ArvoreRB *arvore, int chave); 
+int rb_remover(ArvoreRB *arvore, int chave);        
 
-/* ---------- Consultas ---------- */
-NoFLA *rb_minimo(const NoFLA *no); /* menor no da subarvore */
-NoFLA *rb_maximo(const NoFLA *no); /* maior no da subarvore */
-int rb_altura(const NoFLA *no);    /* arvore vazia = 0 */
+NoFLA *rb_minimo(const NoFLA *no); 
+NoFLA *rb_maximo(const NoFLA *no); 
+int rb_altura(const NoFLA *no);
 int rb_contar_nos(const NoFLA *no);
 
-/* ---------- Percursos / exibicao ---------- */
-void rb_em_ordem(const NoFLA *no);                      /* imprime chaves crescentes */
-void rb_imprimir_indentado(const NoFLA *no, int nivel); /* ex.: 50[P] */
+void rb_em_ordem(const NoFLA *no);                      
+void rb_imprimir_indentado(const NoFLA *no, int nivel); 
 
-/* ---------- Verificacao das 5 propriedades ---------- */
 typedef struct ResultadoVerificacao {
     int prop1_cores_validas;
     int prop2_raiz_preta;
-    int prop3_folhas_pretas; /* NULL e preto por definicao; sempre 1 */
+    int prop3_folhas_pretas; 
     int prop4_sem_vermelho_duplo;
     int prop5_altura_negra;
-    int valida; /* 1 se todas as propriedades valem */
+    int valida; 
 } ResultadoVerificacao;
 
 ResultadoVerificacao rb_verificar(const ArvoreRB *arvore);
