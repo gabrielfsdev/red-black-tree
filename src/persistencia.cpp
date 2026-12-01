@@ -3,33 +3,30 @@
 #include <cstdio>
 #include <cstdlib>
 
-/* ---------- Salvar (pre-ordem) ---------- */
-
 static int escrever_int(FILE *arquivo, int valor) {
     return fwrite(&valor, sizeof(int), 1, arquivo) == 1;
 }
 
-static int salvar_rec(FILE *arquivo, const NoFLA *no) {
+static int salvar(FILE *arquivo, const NoFLA *no) {
     if (no == NULL) return escrever_int(arquivo, MARCADOR_NULL);
     if (!escrever_int(arquivo, no->chave)) return 0;
     if (!escrever_int(arquivo, (int)no->cor)) return 0;
-    return salvar_rec(arquivo, no->esq) && salvar_rec(arquivo, no->dir);
+
+    //Salvo em pre-ordem: no, esq, dir
+    return salvar(arquivo, no->esq) && salvar(arquivo, no->dir);
 }
 
 int rb_salvar(const ArvoreRB *arvore, const char *nome_arquivo) {
     FILE *arquivo = fopen(nome_arquivo, "wb");
     if (arquivo == NULL) return 0;
-    int ok = salvar_rec(arquivo, arvore->raiz);
+    int ok = salvar(arquivo, arvore->raiz);
     if (fclose(arquivo) != 0) ok = 0;
     return ok;
 }
 
-/* ---------- Carregar ---------- */
+#define PROFUNDIDADE_MAXIMA 256 
 
-#define PROFUNDIDADE_MAXIMA 256 /* protege contra arquivos corrompidos */
-
-/* Retorna 1 em sucesso; *saida recebe o no lido (NULL para marcador). */
-static int carregar_rec(FILE *arquivo, NoFLA *pai, NoFLA **saida, int profundidade) {
+static int carregar(FILE *arquivo, NoFLA *pai, NoFLA **saida, int profundidade) {
     int chave;
     *saida = NULL;
     if (profundidade > PROFUNDIDADE_MAXIMA) return 0;
@@ -45,8 +42,8 @@ static int carregar_rec(FILE *arquivo, NoFLA *pai, NoFLA **saida, int profundida
     no->pai = pai;
     *saida = no;
 
-    if (!carregar_rec(arquivo, no, &no->esq, profundidade + 1)) return 0;
-    if (!carregar_rec(arquivo, no, &no->dir, profundidade + 1)) return 0;
+    if (!carregar(arquivo, no, &no->esq, profundidade + 1)) return 0;
+    if (!carregar(arquivo, no, &no->dir, profundidade + 1)) return 0;
     return 1;
 }
 
@@ -62,7 +59,7 @@ int rb_carregar(ArvoreRB *arvore, const char *nome_arquivo) {
     if (arquivo == NULL) return 0;
 
     NoFLA *raiz = NULL;
-    int ok = carregar_rec(arquivo, NULL, &raiz, 0);
+    int ok = carregar(arquivo, NULL, &raiz, 0);
     fclose(arquivo);
 
     if (!ok) {
@@ -73,7 +70,7 @@ int rb_carregar(ArvoreRB *arvore, const char *nome_arquivo) {
     ArvoreRB nova;
     nova.raiz = raiz;
     nova.rotacoes = 0;
-    if (!rb_verificar(&nova).valida) { /* arquivo com arvore invalida */
+    if (!rb_verificar(&nova).valida) { 
         liberar(raiz);
         return 0;
     }
