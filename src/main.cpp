@@ -1,7 +1,7 @@
 #include "../include/rbtree.hpp"
 #include "../include/menu.hpp"
 
-int main(void) {
+int main() {
     ArvoreRB t;
     rb_inicializar(&t);
     menu_loop(&t);  

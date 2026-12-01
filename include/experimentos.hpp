@@ -32,6 +32,6 @@ ResultadoExperimento exp_executar(int n, OrdemChaves ordem);
 int exp_persistencia(int n, const char *nome_arquivo);
 
 /* Roda N = 10^3, 10^4, 10^5 em ambas as ordens e imprime tabelas. */
-void exp_executar_todos(void);
+void exp_executar_todos();
 
 #endif 

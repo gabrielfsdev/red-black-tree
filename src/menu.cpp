@@ -61,7 +61,7 @@ static int ler_nome_arquivo(char *nome, int capacidade) {
     return 1;
 }
 
-void menu_exibir(void) {
+void menu_exibir() {
     printf("\n===== ARVORE RUBRO-NEGRA =====\n\n");
     printf("1. Inserir chave\n");
     printf("2. Buscar chave\n");
