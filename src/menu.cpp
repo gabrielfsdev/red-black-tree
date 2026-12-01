@@ -15,8 +15,9 @@ static int ler_linha(char *buffer, int capacidade) {
     if (quebra_de_linha) {
         *quebra_de_linha = '\0';
     } else {
-        int caractere;
-        while ((caractere = getchar()) != '\n' && caractere != EOF) {
+        int caractere = getchar();
+        while (caractere != '\n' && caractere != EOF) {
+            caractere = getchar();
         }
     }
     return 1;
