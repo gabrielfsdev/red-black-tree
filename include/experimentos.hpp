@@ -10,7 +10,7 @@ typedef struct ResultadoExperimento {
     int altura_rb;
     int altura_abb;
 
-    double tempo_insercao_rb_us; 
+    double tempo_insercao_rb_us;
     double tempo_busca_rb_us;
     double tempo_remocao_rb_us;
     double tempo_insercao_abb_us;
@@ -19,7 +19,7 @@ typedef struct ResultadoExperimento {
 
     long rotacoes;
     double rotacoes_por_insercao;
-    int propriedades_ok;         
+    int propriedades_ok;
 } ResultadoExperimento;
 
 ResultadoExperimento exp_executar(int total, OrdemChaves ordem);

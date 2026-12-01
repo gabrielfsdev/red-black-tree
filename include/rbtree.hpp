@@ -28,31 +28,31 @@ typedef struct ArvoreRB {
 } ArvoreRB;
 
 void rb_inicializar(ArvoreRB *arvore);
-void rb_destruir(ArvoreRB *arvore);  
+void rb_destruir(ArvoreRB *arvore);
 NoFLA *rb_criar_no(int chave, Cor cor);
 
 void rb_rotacao_esquerda(ArvoreRB *arvore, NoFLA *no);
 void rb_rotacao_direita(ArvoreRB *arvore, NoFLA *no);
 
-int rb_inserir(ArvoreRB *arvore, int chave);         
-NoFLA *rb_buscar(const ArvoreRB *arvore, int chave); 
-int rb_remover(ArvoreRB *arvore, int chave);        
+int rb_inserir(ArvoreRB *arvore, int chave);
+NoFLA *rb_buscar(const ArvoreRB *arvore, int chave);
+int rb_remover(ArvoreRB *arvore, int chave);
 
-NoFLA *rb_minimo(const NoFLA *no); 
-NoFLA *rb_maximo(const NoFLA *no); 
+NoFLA *rb_minimo(const NoFLA *no);
+NoFLA *rb_maximo(const NoFLA *no);
 int rb_altura(const NoFLA *no);
 int rb_contar_nos(const NoFLA *no);
 
-void rb_em_ordem(const NoFLA *no);                      
-void rb_imprimir_indentado(const NoFLA *no, int nivel); 
+void rb_em_ordem(const NoFLA *no);
+void rb_imprimir_indentado(const NoFLA *no, int nivel);
 
 typedef struct ResultadoVerificacao {
     int prop1_cores_validas;
     int prop2_raiz_preta;
-    int prop3_folhas_pretas; 
+    int prop3_folhas_pretas;
     int prop4_sem_vermelho_duplo;
     int prop5_altura_negra;
-    int valida; 
+    int valida;
 } ResultadoVerificacao;
 
 ResultadoVerificacao rb_verificar(const ArvoreRB *arvore);

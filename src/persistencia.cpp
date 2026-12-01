@@ -12,7 +12,7 @@ static int salvar(FILE *arquivo, const NoFLA *no) {
     if (!escrever_int(arquivo, no->chave)) return 0;
     if (!escrever_int(arquivo, (int)no->cor)) return 0;
 
-    //Salvo em pre-ordem: no, esq, dir
+    // Salvo em pre-ordem: no, esq, dir
     return salvar(arquivo, no->esq) && salvar(arquivo, no->dir);
 }
 
@@ -24,7 +24,7 @@ int rb_salvar(const ArvoreRB *arvore, const char *nome_arquivo) {
     return ok;
 }
 
-#define PROFUNDIDADE_MAXIMA 256 
+#define PROFUNDIDADE_MAXIMA 256
 
 static int carregar(FILE *arquivo, NoFLA *pai, NoFLA **saida, int profundidade) {
     int chave;
@@ -70,7 +70,7 @@ int rb_carregar(ArvoreRB *arvore, const char *nome_arquivo) {
     ArvoreRB nova;
     nova.raiz = raiz;
     nova.rotacoes = 0;
-    if (!rb_verificar(&nova).valida) { 
+    if (!rb_verificar(&nova).valida) {
         liberar(raiz);
         return 0;
     }
