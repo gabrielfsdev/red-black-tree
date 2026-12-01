@@ -17,9 +17,9 @@ typedef enum OpcaoMenu {
     OPCAO_CARREGAR = 10
 } OpcaoMenu;
 
-void menu_exibir();                 /* imprime o menu padronizado */
-int  menu_ler_inteiro(const char *prompt, int *valor); /* 1 = ok, 0 = entrada invalida/EOF */
+void menu_exibir();                                   /* imprime o menu padronizado */
+int menu_ler_inteiro(const char *prompt, int *valor); /* 1 = ok, 0 = entrada invalida/EOF */
 void menu_executar(ArvoreRB *t, OpcaoMenu opcao);
-void menu_loop(ArvoreRB *t);            /* repete ate a opcao 0; libera a arvore ao sair */
+void menu_loop(ArvoreRB *t); /* repete ate a opcao 0; libera a arvore ao sair */
 
-#endif 
+#endif

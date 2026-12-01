@@ -16,7 +16,8 @@ static int ler_linha(char *buffer, int capacidade) {
         *quebra_de_linha = '\0';
     } else {
         int caractere;
-        while ((caractere = getchar()) != '\n' && caractere != EOF) {}
+        while ((caractere = getchar()) != '\n' && caractere != EOF) {
+        }
     }
     return 1;
 }
@@ -173,25 +174,26 @@ static void opcao_carregar(ArvoreRB *arvore) {
 
 void menu_executar(ArvoreRB *arvore, OpcaoMenu opcao) {
 
-    int precisa_de_nos = (opcao == OPCAO_EM_ORDEM || opcao == OPCAO_EXIBIR_ARVORE || opcao == OPCAO_MIN_MAX);
+    int precisa_de_nos =
+        (opcao == OPCAO_EM_ORDEM || opcao == OPCAO_EXIBIR_ARVORE || opcao == OPCAO_MIN_MAX);
     if (precisa_de_nos && arvore->raiz == NULL) {
         printf("Arvore vazia.\n");
         return;
     }
 
     switch (opcao) {
-    case OPCAO_INSERIR:       opcao_inserir(arvore);       break;
-    case OPCAO_BUSCAR:        opcao_buscar(arvore);        break;
-    case OPCAO_REMOVER:       opcao_remover(arvore);       break;
-    case OPCAO_EM_ORDEM:      opcao_em_ordem(arvore);      break;
+    case OPCAO_INSERIR: opcao_inserir(arvore); break;
+    case OPCAO_BUSCAR: opcao_buscar(arvore); break;
+    case OPCAO_REMOVER: opcao_remover(arvore); break;
+    case OPCAO_EM_ORDEM: opcao_em_ordem(arvore); break;
     case OPCAO_EXIBIR_ARVORE: opcao_exibir_arvore(arvore); break;
-    case OPCAO_MIN_MAX:       opcao_min_max(arvore);       break;
-    case OPCAO_ALTURA_NOS:    opcao_altura_nos(arvore);    break;
-    case OPCAO_VERIFICAR:     opcao_verificar(arvore);     break;
-    case OPCAO_SALVAR:        opcao_salvar(arvore);        break;
-    case OPCAO_CARREGAR:      opcao_carregar(arvore);      break;
-    case OPCAO_SAIR:                                       break;
-    default:                  printf("Opcao invalida.\n");
+    case OPCAO_MIN_MAX: opcao_min_max(arvore); break;
+    case OPCAO_ALTURA_NOS: opcao_altura_nos(arvore); break;
+    case OPCAO_VERIFICAR: opcao_verificar(arvore); break;
+    case OPCAO_SALVAR: opcao_salvar(arvore); break;
+    case OPCAO_CARREGAR: opcao_carregar(arvore); break;
+    case OPCAO_SAIR: break;
+    default: printf("Opcao invalida.\n");
     }
 }
 

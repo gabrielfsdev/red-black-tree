@@ -21,4 +21,4 @@ int rb_salvar(const ArvoreRB *t, const char *nome_arquivo);
 /* Substitui o conteudo de t; em caso de falha, t permanece inalterada. */
 int rb_carregar(ArvoreRB *t, const char *nome_arquivo);
 
-#endif 
+#endif

@@ -4,6 +4,6 @@
 int main() {
     ArvoreRB t;
     rb_inicializar(&t);
-    menu_loop(&t);  
+    menu_loop(&t);
     return 0;
 }
