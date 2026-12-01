@@ -2,13 +2,20 @@ CXX      := g++
 CXXFLAGS := -std=c++11 -Wall -Wextra -O2
 SRC_DIR  := src
 OBJ_DIR  := build
-TARGET   := rbtree
 
-SRCS := $(shell find $(SRC_DIR) -name '*.cpp')
+SRC_DIRS := $(SRC_DIR) $(SRC_DIR)/rbtree
+OBJ_DIRS := $(SRC_DIRS:$(SRC_DIR)%=$(OBJ_DIR)%)
+
+ifeq ($(OS),Windows_NT)
+  EXE := .exe
+endif
+TARGET := rbtree$(EXE)
+
+SRCS := $(wildcard $(SRC_DIRS:%=%/*.cpp))
 OBJS := $(SRCS:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 DEPS := $(OBJS:.o=.d)
 
-FONTES_FORMATAVEIS := $(SRCS) $(shell find $(SRC_DIR) include -name '*.hpp')
+FONTES_FORMATAVEIS := $(SRCS) $(wildcard $(SRC_DIRS:%=%/*.hpp) include/*.hpp)
 
 .PHONY: all run clean format format-check lint
 
@@ -17,9 +24,11 @@ all: $(TARGET)
 $(TARGET): $(OBJS)
 	$(CXX) $(CXXFLAGS) -o $@ $^
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
-	@mkdir -p $(dir $@)
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp | $(OBJ_DIRS)
 	$(CXX) $(CXXFLAGS) -MMD -MP -c $< -o $@
+
+$(OBJ_DIRS):
+	mkdir -p $@
 
 run: $(TARGET)
 	./$(TARGET)
